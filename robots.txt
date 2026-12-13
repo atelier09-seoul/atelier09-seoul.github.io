@@ -10,3 +10,4 @@ Sitemap: https://raw.githubusercontent.com/atelier09-seoul/atelier09-seoul.githu
 Sitemap: https://raw.githubusercontent.com/atelier09-seoul/atelier09-seoul.github.io/main/sitemap-6.xml
 Sitemap: https://raw.githubusercontent.com/atelier09-seoul/atelier09-seoul.github.io/main/sitemap-7.xml
 Sitemap: https://raw.githubusercontent.com/atelier09-seoul/atelier09-seoul.github.io/main/sitemap-browse.xml
+Sitemap: https://atelier09-seoul.github.io/sitemap-rack.xml
