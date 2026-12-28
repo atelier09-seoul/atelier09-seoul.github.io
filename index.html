@@ -1175,6 +1175,179 @@ body.wish-view .card .rank-badge{left:6px;top:46px}
 /* ③ 찜 목록 — 선택 사진 저장 버튼은 공유받은 찜 화면에서는 숨긴다 */
 body.shared-view #wishSavePhotos{display:none !important}
 </style>
+
+<style id="redesign1228">
+/* =====================================================================
+   ATELIER 09 (아틀리에 09) — 2026-12-28 전면개편
+   테마: 「VINTAGE ATELIER JOURNAL」 유럽 빈티지 아틀리에 / 에디토리얼형
+   · 따뜻한 크림 종이 질감 바탕(#f6f1e9) + 은은한 노이즈
+   · 아치형(border-radius:999px 999px 0 0) 프레임 히어로
+   · 테라코타·딥 버건디 포인트(#8C2D2D · #C8102E)
+   · 저널형 헤더(세리프 마스트헤드 + 이중 괘선)
+   · 부드러운 여백 · 종이 마운트 카드 · 버건디 하단 네비
+   기존 CSS 뒤에 덧붙여 겹쳐 쓰기만 한다(마크업·JS·데이터 변경 없음).
+   이 사이트 테마 변수는 !important로 고정돼 있어 함께 !important로 덮는다.
+   ===================================================================== */
+:root{
+  --bg:#F6F1E9 !important; --paper:#FBF8F1 !important; --ink:#2A2320 !important;
+  --ink-soft:#4E433C !important; --muted:#8C8177 !important;
+  --line:#E2D7C6 !important; --line-soft:#EEE5D7 !important;
+  --accent:#8C2D2D !important; --accent-soft:#F6E8E2 !important;
+  --radius:0px !important;
+  --kakao:#3C1E1E; --kakao-bg:#FEE500;
+}
+body{
+  background-color:#F6F1E9 !important;
+  color:#2A2320;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.32 0 0 0 0 0.24 0 0 0 0.055 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+/* ---------------- 상단 공지 띠 · 저널형 헤더 ---------------- */
+.topnote{background:#8C2D2D;color:#FBF3E8}
+.topnote .tn-dot{background:#FBF3E8}
+.topnote .tn-t{font-family:"Noto Serif KR",Georgia,serif;letter-spacing:.02em}
+.topnote .tn-a{background:#FBF3E8;color:#8C2D2D;font-weight:700}
+.hdr,.hdr.plain{background:rgba(246,241,233,.96) !important;border-bottom:1px solid #2A2320 !important;height:62px;box-shadow:0 4px 0 -3px rgba(42,35,32,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hdr .ic{color:#2A2320}
+.hdr .logo{margin:0 auto;padding-left:.22em;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;letter-spacing:.22em;font-weight:600;color:#2A2320;text-transform:uppercase}
+.hdr .logo::after{content:"JOURNAL";font-family:"Cormorant Garamond",Georgia,serif;font-size:8.5px;letter-spacing:.24em;color:#8C2D2D;vertical-align:super;margin-left:5px;font-weight:600;white-space:nowrap}
+.hdr .badge{background:#8C2D2D;color:#FBF3E8}
+.d-hdr .logo{font-size:15px;letter-spacing:.1em;padding-left:.1em;color:#2A2320}
+.catmenu{background:#F6F1E9;border-bottom:1px solid #D9CCB8;justify-content:center;gap:20px;padding:9px 16px}
+.catmenu a{font-family:"Cormorant Garamond",Georgia,serif;font-size:12.5px;letter-spacing:.2em;color:#7A6B5E;text-transform:uppercase;font-weight:500}
+.catmenu a.on{color:#8C2D2D;border-bottom:1px solid #8C2D2D}
+
+/* ---------------- 아치형 프레임 히어로 ---------------- */
+.hero{padding:18px 16px 4px;background:transparent}
+.hero-inner{display:block;padding:74px 24px 30px;background:#FBF8F1;border:1px solid #8C2D2D;border-radius:999px 999px 0 0;position:relative;text-align:center;overflow:hidden}
+.hero-inner::before{content:"";position:absolute;inset:7px 7px 0;border:1px solid rgba(140,45,45,.38);border-radius:999px 999px 0 0;pointer-events:none}
+.hero-inner::after{content:"";position:absolute;left:50%;bottom:-46px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(140,45,45,.08) 0%,transparent 70%);transform:translateX(-50%);pointer-events:none}
+.hero-copy{max-width:100%;text-align:center;position:relative;z-index:1}
+.hero-copy .k{color:#8C2D2D;letter-spacing:.42em;font-size:8.5px;font-weight:600;font-family:"Noto Serif KR",Georgia,serif;padding-left:.42em}
+.hero-copy h1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:30px;line-height:1.16;letter-spacing:.01em;color:#2A2320;margin:12px 0 8px}
+.hero-copy p{color:#6E6056;font-size:11px;line-height:1.85;letter-spacing:.01em;font-family:"Noto Serif KR",Georgia,serif;font-weight:400}
+.hero-btns{justify-content:center;margin-top:18px;gap:8px}
+.hero-cta{background:#8C2D2D;border:1px solid #8C2D2D;color:#FBF3E8;border-radius:0;padding:12px 20px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:none}
+.hero-cta svg{stroke:currentColor}
+.hero-cta:hover{background:#7A2525}
+.hero-kakao{background:transparent;border:1px solid #8C2D2D;color:#8C2D2D;border-radius:0;padding:12px 18px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:none}
+
+/* ---------------- 검색 — 빈티지 종이 프레임 ---------------- */
+.isearch{padding:14px 16px 2px}
+.is-form{height:46px;border:1px solid #C9B9A4;background:#FBF8F1;border-radius:0}
+.is-form .is-ic{color:#8C2D2D;width:38px}
+.is-form input{font-family:"Noto Serif KR",Georgia,serif;font-size:12.5px;font-weight:400}
+.is-form input::placeholder{color:#A79A8C;font-family:"Noto Sans KR",sans-serif;font-size:11px;font-weight:300}
+.is-btn{background:#8C2D2D;color:#FBF3E8;letter-spacing:.18em;font-family:"Cormorant Garamond",Georgia,serif;font-size:11px;font-weight:600;padding:0 16px;text-transform:uppercase}
+.is-btn:hover{background:#7A2525}
+.is-keys{margin-top:9px;gap:0}
+.is-keys .lbl{color:#A79A8C;letter-spacing:.24em}
+.is-keys button{font-family:"Noto Serif KR",Georgia,serif;color:#6E6056;font-size:11px}
+.is-keys button:hover{color:#8C2D2D;border-bottom-color:#8C2D2D}
+
+/* ---------------- TODAY — 세리프 탭 · 종이 마운트 카드 ---------------- */
+.today{padding:16px 0 8px}
+.today-head{padding:0 16px 10px;border-bottom:1px solid #D8CBB8;flex-wrap:nowrap;align-items:baseline}
+.today-head .ttab{font-family:"Cormorant Garamond",Georgia,serif;font-size:13.5px;letter-spacing:.2em;color:#8C8177;font-weight:500}
+.today-head .ttab.on{color:#8C2D2D;border-bottom-color:#8C2D2D}
+.today-head .ttab-sep{color:#C4B6A3}
+.today-head .more{color:#8C8177;font-size:8px;letter-spacing:.1em;margin-left:auto;white-space:nowrap}
+.today-brands{padding:10px 16px 2px;gap:6px}
+.today-brands .tb-lbl{font-family:"Cormorant Garamond",Georgia,serif;color:#8C2D2D;letter-spacing:.2em}
+.today-brands .tchip{background:#FBF8F1;border:1px solid #D8CBB8;color:#5C5046;height:30px;padding:0 11px;border-radius:0;font-size:10px}
+.today-brands .tchip.on{background:#8C2D2D;border-color:#8C2D2D;color:#FBF3E8}
+.today-brands .tchip.on .n{color:rgba(251,243,232,.78)}
+.today-brand-all{padding:8px 16px 0}
+.today-brand-all button{border:1px solid #8C2D2D;color:#8C2D2D;background:transparent}
+.today-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;padding:18px 16px 4px}
+.today-more{padding:16px 16px 4px}
+.today-more a{color:#8C2D2D;border-bottom-color:#8C2D2D;letter-spacing:.24em}
+
+/* ---------------- 카드 — 종이 마운트 (크림 매트 + 버건디 얇은 선 + 그림자) ---------------- */
+.card{background:#FBF8F1;border:1px solid #DCCDB9;padding:6px 6px 10px;box-shadow:2px 2px 0 rgba(140,45,45,.14);border-radius:0}
+.today-grid .card{border:1px solid #DCCDB9}
+.card .thumb{background:#EADFCF;box-shadow:none;border:1px solid rgba(140,45,45,.16)}
+.card .brand-badge{background:rgba(251,248,241,.95);color:#8C2D2D;letter-spacing:.16em;font-weight:600}
+.card .thumb-count{background:rgba(92,60,50,.62);color:#FBF3E8}
+.card .heart{color:#8C2D2D}
+.card .heart::before{background:rgba(251,248,241,.92)}
+.card .heart.on{color:#C8102E}
+.card .new-badge{background:#C8102E;color:#FFFFFF;letter-spacing:.14em}
+.card .rank-badge{background:#8C2D2D;color:#FBF3E8}
+.card .p-name{font-family:"Noto Serif KR",Georgia,serif;font-weight:400;font-size:11px;line-height:1.6;margin:9px 2px 4px;color:#2A2320}
+.card .p-meta{color:#9A8C7E;letter-spacing:.06em;margin:0 2px;font-size:8.5px;text-transform:none}
+.card .p-meta .dot{background:#CDBEA9}
+.card .p-meta .ask,.card .p-meta .p-no{color:#9A8C7E;letter-spacing:.04em}
+.card .cnav-b{background:rgba(140,45,45,.55)}
+.card .cnav-dots{background:rgba(140,45,45,.45)}
+
+/* ---------------- 카탈로그 ---------------- */
+.catalog{margin-top:20px}
+.cat-head{background:rgba(246,241,233,.96) !important;border-bottom:1px solid #D8CBB8;padding:14px 0 0}
+.cat-title{padding:0 16px 12px}
+.cat-title h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;letter-spacing:.22em;color:#8C2D2D;font-weight:600}
+.cat-title .c{color:#9A8C7E;letter-spacing:.1em}
+.tab{font-family:"Noto Serif KR",Georgia,serif;color:#8C8177;letter-spacing:.08em;border-bottom-color:transparent}
+.tab.active{color:#8C2D2D;border-bottom-color:#8C2D2D;font-weight:500}
+.chip{background:#FBF8F1;border:1px solid #D8CBB8;color:#5C5046;border-radius:0;font-size:10px}
+.chip .n{color:#A79A8C}
+.chip.active{background:#8C2D2D;border-color:#8C2D2D;color:#FBF3E8}
+.chip.active .n{color:rgba(251,243,232,.78)}
+.chip.week-chip{background:#FBF8F1;border-color:#D8CBB8;color:#5C5046}
+.chip.week-chip .wk-dot{background:#8C2D2D}
+.chip.week-chip.active{background:#8C2D2D;border-color:#8C2D2D;color:#FBF3E8}
+.weekdays .wchip{background:#FBF8F1;border:1px solid #D8CBB8;color:#5C5046;border-radius:0}
+.weekdays .wchip.on{background:#8C2D2D;border-color:#8C2D2D;color:#FBF3E8}
+.daysep{border-top:1px solid #D8CBB8;color:#2A2320}
+.daysep .dd{color:#8C2D2D}
+.cat-hint{border-top:1px solid #E2D7C6;color:#5C5046}
+.cat-hint .ar{color:#8C2D2D}
+.result-line{padding:14px 16px 0;color:#8C8177;letter-spacing:.04em;text-transform:none}
+.result-line b{color:#2A2320}
+.rl-copy{background:#FBF8F1;border-color:#D8CBB8;color:#6E6056}
+.rl-copy:active{background:#F1E9DB;color:#8C2D2D}
+.sortb{color:#A79A8C}
+.sortb.on{color:#8C2D2D;border-bottom-color:#8C2D2D}
+.grid{gap:24px 14px;padding:18px 16px 28px}
+
+/* ---------------- 푸터 · 플로팅 ---------------- */
+footer{background:#EFE6D8;border-top:1px solid #8C2D2D;color:#5C5046}
+footer .fmark{color:#8C2D2D;font-family:"Cormorant Garamond",Georgia,serif}
+footer .fsub{color:#9A8C7E}
+footer h4{color:#2A2320}
+footer p{color:#6E6056}
+footer .copy{color:#9A8E80;border-top:1px solid #D8CBB8}
+footer .f-kakao{background:#8C2D2D;color:#FBF3E8}
+.toTop{background:rgba(251,248,241,.96);border:1px solid #D8CBB8;color:#8C2D2D}
+.qr-t{color:#8C2D2D}
+
+/* ---------------- 모바일 하단 네비 — 크림 + 버건디 ---------------- */
+@media(max-width:768px){
+  .mbar{background:#F6F1E9;border-top:1px solid #8C2D2D;padding:0 6px env(safe-area-inset-bottom);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mbar .mb{color:#8C8177;font-family:"Noto Serif KR",Georgia,serif;font-size:9.5px;letter-spacing:.04em}
+  .mbar .mb.on{color:#8C2D2D}
+  .mbar .mb-k{background:#8C2D2D;color:#FBF3E8}
+}
+
+/* =====================================================================
+   데스크톱(≥900px): 넓은 여백 유지
+   ===================================================================== */
+@media(min-width:900px){
+  .hdr .logo{font-size:24px;letter-spacing:.26em}
+  .catmenu{padding:10px 40px;justify-content:center}
+  .hero{padding:24px 40px 4px}
+  .hero-inner{padding:96px 40px 44px}
+  .hero-copy h1{font-size:clamp(38px,3.8vw,50px)}
+  .isearch{padding:18px 40px 2px}
+  .today{padding:22px 40px 8px}
+  .today-head{padding:0 0 12px}
+  .today-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px;padding:20px 0 4px}
+  .cat-title{padding-left:40px;padding-right:40px}
+  .tabs,.brands,.weekbar,.weekdays{padding-left:40px;padding-right:40px}
+  .result-line{padding:16px 40px 0}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px;padding:22px 40px 40px}
+}
+</style>
 </head>
 <body>
 
