@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://atelier09-seoul.github.io/sitemap.xml
